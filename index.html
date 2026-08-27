@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishAware Lab | Phishing Awareness Simulation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <a class="logo" href="#home">
+      <b>PA</b> PhishAware <small>LAB</small>
+    </a>
+    <nav id="nav-menu">
+      <a href="#home">Home</a>
+      <a href="#learn">Threat Guide</a>
+      <a href="#simulation">Simulation Lab</a>
+      <a href="#results">Results</a>
+      <a href="#safety">Defense Rules</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <label>CYBERSECURITY AWARENESS LAB</label>
+      <h1>Think before<br>you <em>click.</em></h1>
+      <p>An interactive, ethical phishing awareness simulation designed to train user intuition against social engineering, deceptive links, and spoofed senders.</p>
+      <div class="hero-actions">
+        <a class="btn primary-btn" href="#simulation">Start Simulation Lab →</a>
+        <a class="btn secondary-btn" href="#learn">Explore Threat Guide</a>
+      </div>
+      <div class="safe-badge">
+        <span>🛡️</span> Safe Simulation — Controlled environment. No real credentials collected.
+      </div>
+    </div>
+    <div class="hero-preview">
+      <div class="preview-header">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="preview-url">awareness://simulation-v2</span>
+      </div>
+      <div class="preview-card">
+        <div class="card-tag">INCOMING SIMULATED EMAIL</div>
+        <h3>⚠️ Urgent Password Reset Required</h3>
+        <p>Security anomaly detected on account #84920. Immediate sign-in verification required within 10 minutes.</p>
+        <code class="preview-link-box">http://login.secure-account-verify-portal.net/auth</code>
+        <a href="#simulation" class="btn card-btn">Inspect in Simulation Lab</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Threat Guide Section -->
+  <section id="learn" class="section-container">
+    <label>01 / SOCIAL ENGINEERING TAXONOMY</label>
+    <h2>Phishing relies on <em>psychology</em>, not just exploits.</h2>
+    <p class="section-desc">Attackers manipulate human emotions to bypass technical controls. Learn to spot the core psychological triggers:</p>
+
+    <div class="threat-grid">
+      <article class="threat-card">
+        <span class="card-num">01</span>
+        <h3>Urgency & Fear</h3>
+        <p>Artificial deadlines ("Account suspended in 10 mins") force rapid action and bypass critical evaluation.</p>
+      </article>
+
+      <article class="threat-card">
+        <span class="card-num">02</span>
+        <h3>Authority & Impersonation</h3>
+        <p>Forged headers claiming to be C-Level executives, IT Support, or Law Enforcement to command immediate compliance.</p>
+      </article>
+
+      <article class="threat-card">
+        <span class="card-num">03</span>
+        <h3>Mismatched Links & Domains</h3>
+        <p>Subtle typosquatting (e.g. <code>paypal-security-update.com</code> vs <code>paypal.com</code>) disguised as legit portals.</p>
+      </article>
+
+      <article class="threat-card">
+        <span class="card-num">04</span>
+        <h3>Credential Harvesters</h3>
+        <p>Deceptive login forms asking for passwords, 2FA OTP codes, or secret tokens under fake routine maintenance.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Simulation Lab Section -->
+  <section id="simulation" class="dark-section">
+    <div class="section-inner">
+      <div class="sim-header-bar">
+        <div>
+          <label>02 / CONTROLLED SIMULATION LAB</label>
+          <h2>Can you <em>spot</em> the phishing attack?</h2>
+          <p>Analyze sender addresses, inspect email headers, hover over links, and make your security decision.</p>
+        </div>
+        
+        <!-- Scenario Switcher Controls -->
+        <div class="scenario-nav-box">
+          <span id="scenario-counter" class="counter-badge">Scenario 1 of 5</span>
+          <div class="nav-btn-group">
+            <button id="prev-scenario-btn" class="nav-icon-btn" title="Previous Scenario" disabled>←</button>
+            <button id="next-scenario-btn" class="nav-icon-btn" title="Next Scenario">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulation Container -->
+      <div class="sim-container">
+        <!-- Email Client Window -->
+        <div class="email-client">
+          <div class="email-top-bar">
+            <div class="sender-info">
+              <div class="avatar" id="email-avatar">IT</div>
+              <div class="sender-meta">
+                <div class="sender-name-row">
+                  <strong id="email-sender-name">IT Support - Account Security</strong>
+                  <span id="email-tag" class="email-type-tag">EXTERNAL</span>
+                </div>
+                <small id="email-sender-address">security-notice@support-alert.example</small>
+              </div>
+            </div>
+            <button id="inspect-headers-btn" class="inspect-btn" title="Inspect Header Metadata">
+              🔍 Inspect Headers
+            </button>
+          </div>
+
+          <div class="email-subject-row">
+            <span>Subject:</span> <strong id="email-subject">Immediate action required: account verification</strong>
+          </div>
+
+          <div class="email-body" id="email-body-content">
+            <!-- Dynamic Email HTML Content Injected Here -->
+          </div>
+
+          <!-- URL Hover Status Bar -->
+          <div class="url-preview-bar" id="url-preview-bar">
+            <span class="url-label">Hover Link Destination:</span>
+            <code id="hover-url-text">Hover over any link in the email to inspect URL</code>
+          </div>
+        </div>
+
+        <!-- Decision Control Panel -->
+        <div class="decision-panel">
+          <div class="panel-header">
+            <small>YOUR SECURITY DECISION</small>
+            <span class="difficulty-tag" id="scenario-difficulty">Medium</span>
+          </div>
+
+          <div class="choice-buttons">
+            <button class="choice-btn" data-choice="phish">
+              <span class="btn-icon">🚨</span>
+              <span class="btn-text">
+                <strong>Report as Phishing</strong>
+                <small>Flag suspicious attempt to SOC</small>
+              </span>
+            </button>
+
+            <button class="choice-btn" data-choice="safe">
+              <span class="btn-icon">🔗</span>
+              <span class="btn-text">
+                <strong>Open Link / Proceed</strong>
+                <small>Trust message and follow link</small>
+              </span>
+            </button>
+
+            <button class="choice-btn" data-choice="ignore">
+              <span class="btn-icon">📁</span>
+              <span class="btn-text">
+                <strong>Ignore / Archive</strong>
+                <small>Take no action or delete</small>
+              </span>
+            </button>
+          </div>
+
+          <!-- Interactive Feedback Box -->
+          <div id="feedback-box" class="feedback-box neutral">
+            <div class="feedback-icon">💡</div>
+            <div class="feedback-content">
+              <h4>Awaiting Your Decision</h4>
+              <p>Examine the sender address, hover over links, or inspect headers to determine if this message is safe or fraudulent.</p>
+            </div>
+          </div>
+
+          <!-- Scenario Controls -->
+          <div class="action-footer">
+            <button id="reset-scenario-btn" class="secondary-sm-btn">🔄 Reset Scenario</button>
+            <button id="continue-next-btn" class="primary-sm-btn" disabled>Next Scenario →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Dashboard Section -->
+  <section id="results" class="section-container">
+    <label>03 / PERFORMANCE & ANALYTICS</label>
+    <h2>Measure the <em>decision</em>, not the person.</h2>
+    <p class="section-desc">Track your phishing detection accuracy across all scenarios to build strong defensive habits.</p>
+
+    <div class="results-grid">
+      <div class="score-card">
+        <div class="gauge-ring">
+          <span id="score-number">0</span>
+          <small>SCORE</small>
+        </div>
+        <div class="score-meta">
+          <h3 id="result-rating-title">Simulation Not Started</h3>
+          <p id="result-rating-desc">Complete the scenarios in the Simulation Lab to generate your awareness score.</p>
+          <div class="progress-bar-bg">
+            <div id="score-progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="breakdown-card">
+        <h3>Scenario Breakdown</h3>
+        <ul id="scenario-breakdown-list" class="breakdown-list">
+          <li class="empty-state">No scenarios completed yet.</li>
+        </ul>
+        <button id="reset-all-sim-btn" class="btn secondary-btn full-width-btn">Restart Full Simulation</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Countermeasures / Safety Checklist -->
+  <section id="safety" class="dark-section">
+    <div class="section-inner">
+      <label>04 / DEFENSIVE PLAYBOOK</label>
+      <h2>Pause. Inspect. Verify. <em>Protect.</em></h2>
+
+      <div class="playbook-grid">
+        <article class="playbook-step">
+          <b>01</b>
+          <h3>Pause</h3>
+          <p>Resist artificial urgency. Attackers want you to react emotionally before your critical thinking engages.</p>
+        </article>
+
+        <article class="playbook-step">
+          <b>02</b>
+          <h3>Inspect</h3>
+          <p>Check the actual sender email domain (not just display name), hover over links to reveal true URLs, and check SPF/DKIM.</p>
+        </article>
+
+        <article class="playbook-step">
+          <b>03</b>
+          <h3>Verify Out-of-Band</h3>
+          <p>Never use phone numbers or links provided in the email. Contact the sender via known internal directories or official apps.</p>
+        </article>
+
+        <article class="playbook-step">
+          <b>04</b>
+          <h3>Report Immediately</h3>
+          <p>Always use your organization's official "Report Phishing" button. Early reporting protects all team members.</p>
+        </article>
+      </div>
+
+      <div class="ethics-notice">
+        <b>ETHICAL SIMULATION NOTICE</b>
+        This lab is created for educational and security awareness training. No actual credentials are requested, transmitted, or logged.
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <b>PA</b> PhishAware LAB
+      </div>
+      <span>Major Project — Phishing Awareness Simulation System &copy; 2026</span>
+    </div>
+  </footer>
+
+  <!-- Email Header Inspection Modal -->
+  <div id="header-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🔍 Raw Email Header Inspection</h3>
+        <button id="close-modal-btn" class="modal-close">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Inspecting raw email headers allows you to verify sender authentication standards (SPF, DKIM, DMARC) and detect domain spoofing.</p>
+        
+        <div class="header-metadata-box">
+          <div class="header-line">
+            <span class="h-key">Display Name:</span>
+            <span id="hdr-display-name" class="h-val"></span>
+          </div>
+          <div class="header-line">
+            <span class="h-key">From Address:</span>
+            <span id="hdr-from" class="h-val highlight-val"></span>
+          </div>
+          <div class="header-line">
+            <span class="h-key">Return-Path:</span>
+            <span id="hdr-return-path" class="h-val"></span>
+          </div>
+          <div class="header-line">
+            <span class="h-key">Sender IP:</span>
+            <span id="hdr-ip" class="h-val"></span>
+          </div>
+          <div class="header-line">
+            <span class="h-key">SPF Authentication:</span>
+            <span id="hdr-spf" class="h-val status-badge"></span>
+          </div>
+          <div class="header-line">
+            <span class="h-key">DKIM Signature:</span>
+            <span id="hdr-dkim" class="h-val status-badge"></span>
+          </div>
+        </div>
+
+        <div id="hdr-analysis-alert" class="header-analysis-alert">
+          <!-- Dynamic Security Analysis Text -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulated Link Trap Warning Modal -->
+  <div id="trap-modal" class="modal-overlay hidden">
+    <div class="modal-card trap-card">
+      <div class="modal-header trap-header">
+        <h3>🚨 SIMULATED PHISHING TRAP TRIGGERED</h3>
+        <button id="close-trap-btn" class="modal-close">×</button>
+      </div>
+      <div class="modal-body">
+        <p>In a real attack scenario, clicking this link would have directed you to a malicious phishing landing page designed to harvest your credentials.</p>
+        <div class="trap-url-display">
+          <span>Target URL clicked:</span>
+          <code id="trap-url-code">http://example.com</code>
+        </div>
+        <p class="trap-tip">💡 <strong>Security Tip:</strong> Always hover over links and check the domain before clicking.</p>
+        <button id="trap-got-it-btn" class="btn primary-btn full-width-btn">Return to Simulation</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
